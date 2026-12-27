@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Features & Compliance · Auto Stream</title>
+<meta name="description" content="Explore Auto Stream's editorial queue, TikTok Direct Post controls, duplicate detection, and security architecture.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta property="og:title" content="Features & Compliance · Auto Stream">
+<meta property="og:description" content="Explore Auto Stream's editorial queue, TikTok Direct Post controls, duplicate detection, and security architecture.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://amressam-ae.github.io/auto-stream-app/">
+<meta property="og:image" content="https://amressam-ae.github.io/auto-stream-app/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <a class="brand" href="./">
+      <img src="icon.png" alt="Auto Stream logo" width="34" height="34">
+      <span>Auto Stream</span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="./">Overview</a>
+      <a href="features.html" aria-current="page">Features</a>
+      <a href="guide.html">User Guide</a>
+      <a href="support.html">Support</a>
+      <a href="terms.html">Terms</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+<section class="page-header">
+  <div class="page-header-inner">
+    <p class="eyebrow">Product Overview</p>
+    <h1>Features &amp; Platform Compliance</h1>
+    <p>Designed specifically for Augustus Media's editorial teams to publish brand-owned videos safely and transparently through official APIs.</p>
+  </div>
+</section>
+
+<main class="container">
+  <h2>Editorial Queue &amp; Brand Channels</h2>
+  <p class="section-sub">Auto Stream centralizes short-form video reels produced by Augustus Media brands—keeping metadata, captions, approval timestamps, and publishing outcomes in one local desktop console.</p>
+  <div class="grid-3">
+    <div class="card">
+      <h3>Single-Source Review Queue</h3>
+      <p>Queued videos display their source link, title, duration, and brand channel so editors can inspect every clip before approving it for TikTok.</p>
+    </div>
+    <div class="card">
+      <h3>Rate &amp; Spacing Controls</h3>
+      <p>Configurable daily upload caps and minimum spacing intervals between posts prevent accidental bursts and respect TikTok Creator Info limits.</p>
+    </div>
+    <div class="card">
+      <h3>Full Publishing Ledger</h3>
+      <p>Every attempt records its publish ID, TikTok status, timestamp, and final public link for internal reporting and troubleshooting.</p>
+    </div>
+  </div>
+
+  <h2 id="controls">TikTok Direct Post Settings Screen</h2>
+  <p class="section-sub">Before sending any video via Direct Post (<code>video.publish</code>), Auto Stream calls TikTok's <code>creator_info</code> endpoint and presents every required creator control on screen:</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Control</th>
+          <th>Behavior in Auto Stream</th>
+          <th>Why It Exists</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Account Identity</strong></td>
+          <td>Displays <em>Posting as &lt;account name&gt;</em> with the connected account's display name from <code>user.info.basic</code>.</td>
+          <td>Confirms the editor is posting to the intended Augustus Media brand account.</td>
+        </tr>
+        <tr>
+          <td><strong>Privacy Level Selector</strong></td>
+          <td>Populated directly from TikTok's <code>privacy_level_options</code> with <strong>no pre-selected default</strong>.</td>
+          <td>Ensures an editor explicitly chooses visibility before every single post.</td>
+        </tr>
+        <tr>
+          <td><strong>Interaction Toggles</strong></td>
+          <td>Comments, Duet, and Stitch start <strong>off by default</strong> and are disabled if TikTok restricts them for that account.</td>
+          <td>Follows creator-consent guidelines and respects account-level restrictions.</td>
+        </tr>
+        <tr>
+          <td><strong>Commercial Content Disclosure</strong></td>
+          <td>Optional disclosure switch lets editors label <em>Your brand</em> or <em>Branded content</em> when applicable.</td>
+          <td>Keeps posts compliant with TikTok's Branded Content Policy and ad transparency rules.</td>
+        </tr>
+        <tr>
+          <td><strong>Music Usage Confirmation</strong></td>
+          <td>Displays TikTok's required Music Usage Confirmation notice before the <em>Post to TikTok</em> button can be clicked.</td>
+          <td>Confirms the team holds rights to audio contained in every uploaded video.</td>
+        </tr>
+        <tr>
+          <td><strong>Duration &amp; Cap Checks</strong></td>
+          <td>Validates clip duration against <code>max_video_post_duration_sec</code> and checks daily posting availability.</td>
+          <td>Prevents unsupported uploads from failing mid-transfer.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="dedup">Duplicate Prevention (<code>video.list</code>)</h2>
+  <div class="card">
+    <p>Editorial teams sometimes upload reels directly from mobile devices as well as through Auto Stream. To keep brand profiles clean, Auto Stream runs a read-only comparison against the connected account's own published TikTok videos using <code>video.list</code>. Matches by caption and posting window are automatically flagged as <em>Already on TikTok</em> and blocked from re-upload.</p>
+  </div>
+
+  <h2>Security &amp; Local Data Architecture</h2>
+  <div class="grid-2">
+    <div class="card">
+      <h3>Zero Password Handling</h3>
+      <p>Authentication uses TikTok's official Login Kit OAuth 2.0 flow in the user's browser. Auto Stream receives short-lived access tokens and refresh tokens only—never credentials.</p>
+    </div>
+    <div class="card">
+      <h3>Company-Local Storage</h3>
+      <p>OAuth tokens and publishing records remain strictly on the Augustus Media desktop computer operating Auto Stream. Tokens are never logged, emailed, or sent to third-party analytics.</p>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="icon.png" alt="Auto Stream logo" width="32" height="32">
+      <div>
+        <strong>Auto Stream</strong>
+        <p>Internal desktop broadcast &amp; short-form video publishing studio of Augustus Media Holdings Ltd.</p>
+      </div>
+    </div>
+    <div class="footer-links">
+      <div>
+        <h4>Product</h4>
+        <a href="./">Overview</a>
+        <a href="features.html">Features &amp; Compliance</a>
+        <a href="guide.html">User Guide &amp; Scopes</a>
+      </div>
+      <div>
+        <h4>Legal &amp; Support</h4>
+        <a href="support.html">Support &amp; FAQ</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Augustus Media Holdings Ltd · Al Maryah Island, Abu Dhabi, United Arab Emirates</span>
+    <a href="mailto:amr.e@augustusmedia.com">amr.e@augustusmedia.com</a>
+  </div>
+</footer>
+</body>
+</html>

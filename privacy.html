@@ -5,21 +5,37 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy Policy · Auto Stream</title>
 <meta name="description" content="Privacy Policy for Auto Stream, Augustus Media's internal publishing tool.">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta property="og:title" content="Privacy Policy · Auto Stream">
+<meta property="og:description" content="Privacy Policy for Auto Stream, Augustus Media's internal publishing tool.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://amressam-ae.github.io/auto-stream-app/">
+<meta property="og:image" content="https://amressam-ae.github.io/auto-stream-app/icon.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="./"><img src="icon.svg" alt="" width="28" height="28">Auto Stream</a>
-  <nav>
-    <a href="terms.html">Terms of Service</a>
-    <a href="privacy.html" aria-current="page">Privacy Policy</a>
-  </nav>
+  <div class="top-inner">
+    <a class="brand" href="./">
+      <img src="icon.png" alt="Auto Stream logo" width="34" height="34">
+      <span>Auto Stream</span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="./">Overview</a>
+      <a href="features.html">Features</a>
+      <a href="guide.html">User Guide</a>
+      <a href="support.html">Support</a>
+      <a href="terms.html">Terms</a>
+      <a href="privacy.html" aria-current="page">Privacy</a>
+    </nav>
+  </div>
 </header>
-
-<main>
+<main class="prose">
   <h1>Privacy Policy</h1>
-  <p class="updated">Last updated: 23 November 2026</p>
+  <p class="updated">Last updated: 27 December 2026</p>
 
   <p>This policy explains what Auto Stream ("the app"), an internal publishing tool of Augustus Media Holdings Ltd ("Augustus Media", "we", "us"), does with the data it receives from TikTok and the other platforms it connects to. Augustus Media's general <a href="https://augustusmedia.com/privacy-policy/">Privacy Policy</a> also applies.</p>
 
@@ -27,10 +43,10 @@
   <p>The app connects only to accounts that Augustus Media owns or manages. It does not collect data about other TikTok users or members of the public.</p>
 
   <h2>What the app receives from TikTok</h2>
-  <ul>
-    <li><strong>Basic account information</strong> (user.info.basic): the connected account's ID, display name and profile picture, to show which account is connected.</li>
-    <li><strong>The account's own posts</strong> (video.list): each post's ID, caption, date, link and length, to check that a video is not already on the account before it is sent.</li>
-    <li><strong>Posting</strong> (video.upload, video.publish): used only to send videos that a team member approved to the connected account, and to read back from TikTok whether each one was posted. Before a direct post, the app also reads the account's posting options, such as who can see its posts and the longest video allowed, to show them on the post screen.</li>
+  <ul class="clean">
+    <li><strong>Basic account information</strong> (<code>user.info.basic</code>): the connected account's ID, display name and profile picture, to show which account is connected.</li>
+    <li><strong>The account's own posts</strong> (<code>video.list</code>): each post's ID, caption, date, link and length, to check that a video is not already on the account before it is sent.</li>
+    <li><strong>Posting</strong> (<code>video.upload</code>, <code>video.publish</code>): used only to send videos that a team member approved to the connected account, and to read back from TikTok whether each one was posted. Before a direct post, the app also reads the account's posting options, such as who can see its posts and the longest video allowed, to show them on the post screen.</li>
     <li><strong>Sign-in tokens</strong> that TikTok issues when the account owner approves the app.</li>
   </ul>
 
@@ -52,9 +68,34 @@
   <h2>Contact</h2>
   <p>Augustus Media Holdings Ltd, DD-15-134-004 – 007, Level 15, WeWork Hub71, Al Khatem Tower, Abu Dhabi Global Market Square, Al Maryah Island, Abu Dhabi, United Arab Emirates. Email: <a href="mailto:amr.e@augustusmedia.com">amr.e@augustusmedia.com</a>.</p>
 </main>
-
 <footer>
-  © 2026 Augustus Media Holdings Ltd · Al Maryah Island, Abu Dhabi, United Arab Emirates
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="icon.png" alt="Auto Stream logo" width="32" height="32">
+      <div>
+        <strong>Auto Stream</strong>
+        <p>Internal desktop broadcast &amp; short-form video publishing studio of Augustus Media Holdings Ltd.</p>
+      </div>
+    </div>
+    <div class="footer-links">
+      <div>
+        <h4>Product</h4>
+        <a href="./">Overview</a>
+        <a href="features.html">Features &amp; Compliance</a>
+        <a href="guide.html">User Guide &amp; Scopes</a>
+      </div>
+      <div>
+        <h4>Legal &amp; Support</h4>
+        <a href="support.html">Support &amp; FAQ</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Augustus Media Holdings Ltd · Al Maryah Island, Abu Dhabi, United Arab Emirates</span>
+    <a href="mailto:amr.e@augustusmedia.com">amr.e@augustusmedia.com</a>
+  </div>
 </footer>
 </body>
 </html>

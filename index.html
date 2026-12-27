@@ -4,42 +4,156 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Auto Stream · Augustus Media</title>
-<meta name="description" content="Auto Stream is Augustus Media's internal tool for publishing the company's own videos to its own social media accounts.">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="description" content="Auto Stream is Augustus Media's internal desktop publishing studio for scheduling, reviewing, and publishing owned brand videos to TikTok and other company channels.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta property="og:title" content="Auto Stream · Augustus Media">
+<meta property="og:description" content="Auto Stream is Augustus Media's internal desktop publishing studio for scheduling, reviewing, and publishing owned brand videos to TikTok and other company channels.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://amressam-ae.github.io/auto-stream-app/">
+<meta property="og:image" content="https://amressam-ae.github.io/auto-stream-app/icon.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="./"><img src="icon.svg" alt="" width="28" height="28">Auto Stream</a>
-  <nav>
-    <a href="terms.html">Terms of Service</a>
-    <a href="privacy.html">Privacy Policy</a>
-  </nav>
+  <div class="top-inner">
+    <a class="brand" href="./">
+      <img src="icon.png" alt="Auto Stream logo" width="34" height="34">
+      <span>Auto Stream</span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="./" aria-current="page">Overview</a>
+      <a href="features.html">Features</a>
+      <a href="guide.html">User Guide</a>
+      <a href="support.html">Support</a>
+      <a href="terms.html">Terms</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+  </div>
 </header>
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <span class="hero-badge">Augustus Media · Internal Desktop Studio</span>
+      <h1>Auto Stream</h1>
+      <p class="lead">A human-in-the-loop desktop publishing studio built by Augustus Media Holdings Ltd to review, deduplicate, and publish owned brand videos—such as Lovin Cairo and Smashi TV—to the company's own TikTok accounts.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="features.html">Explore Features</a>
+        <a class="btn btn-ghost" href="guide.html">User Guide &amp; API Scopes</a>
+      </div>
+    </div>
+    <div class="hero-icon-card">
+      <img src="icon.png" alt="Auto Stream app icon" width="176" height="176">
+      <span>Windows Desktop App · v2026</span>
+    </div>
+  </div>
+</section>
 
-<main>
-  <h1>Auto Stream</h1>
-  <p class="lead">Auto Stream is an internal publishing tool of Augustus Media Holdings Ltd. Our team uses it to publish the company's own videos, for brands such as Lovin Cairo, to the company's own social media accounts.</p>
+<main class="container">
+  <h2>Core Capabilities</h2>
+  <p class="section-sub">Every video published through Auto Stream goes through explicit staff review, official TikTok API verification, and local audit logging.</p>
+  <div class="grid-2">
+    <div class="card">
+      <div class="icon-dot">01</div>
+      <h3>Desktop Login Kit Authentication</h3>
+      <p>Connects owned TikTok accounts through TikTok's official OAuth 2.0 browser sign-in flow using a local desktop callback. Auto Stream never asks for or stores an account password.</p>
+      <a class="card-link" href="guide.html#connect">How account sign-in works →</a>
+    </div>
+    <div class="card">
+      <div class="icon-dot">02</div>
+      <h3>Direct Post Publishing &amp; Creator Controls</h3>
+      <p>Queries the creator's live posting options before every post, showing an explicit privacy selector (no pre-selected default), opt-in interaction toggles, commercial content disclosure, and Music Usage Confirmation.</p>
+      <a class="card-link" href="features.html#controls">Review Direct Post controls →</a>
+    </div>
+    <div class="card">
+      <div class="icon-dot">03</div>
+      <h3>Automatic Duplicate Prevention</h3>
+      <p>Reads the connected account's own published videos via <code>video.list</code> before upload so clips that are already live on TikTok are never sent twice.</p>
+      <a class="card-link" href="features.html#dedup">See duplicate detection →</a>
+    </div>
+    <div class="card">
+      <div class="icon-dot">04</div>
+      <h3>Editorial Approval &amp; Audit Trail</h3>
+      <p>Zero unattended spam: every upload waits for a team member to press <strong>Post to TikTok</strong>. Built-in daily caps, spacing rules, and a publishing ledger track each status end to end.</p>
+      <a class="card-link" href="guide.html#scopes">Inspect API permissions →</a>
+    </div>
+  </div>
 
-  <h2>What it does on TikTok</h2>
-  <ul>
-    <li>Connects to TikTok accounts that Augustus Media owns, through TikTok's official sign-in (Login Kit). It never asks for or keeps an account's password.</li>
-    <li>Reads the connected account's own list of posts, so a video that is already on the account is never posted twice.</li>
-    <li>Sends a video to the account only after a team member has approved it, using TikTok's Content Posting API: either as a draft that the team finishes in the TikTok app, or as a post with the settings the team member chose on the post screen.</li>
-  </ul>
+  <h2>End-to-End Publishing Workflow</h2>
+  <p class="section-sub">A transparent four-step workflow keeps editorial control with Augustus Media staff at every stage.</p>
+  <div class="grid-4">
+    <div class="step-card">
+      <span class="step-num">1</span>
+      <h3>Connect</h3>
+      <p>The account owner signs in via TikTok Login Kit on their own browser and approves the app's permissions.</p>
+    </div>
+    <div class="step-card">
+      <span class="step-num">2</span>
+      <h3>Compare</h3>
+      <p>Staff run <em>Compare with TikTok</em> to match queued videos against existing posts on the connected account.</p>
+    </div>
+    <div class="step-card">
+      <span class="step-num">3</span>
+      <h3>Configure &amp; Approve</h3>
+      <p>An editor chooses the privacy setting, optional comments/duet/stitch, commercial disclosure, and confirms music usage.</p>
+    </div>
+    <div class="step-card">
+      <span class="step-num">4</span>
+      <h3>Post &amp; Track</h3>
+      <p>Auto Stream uploads via Content Posting API (Direct Post) and polls TikTok until the final publish status is recorded.</p>
+    </div>
+  </div>
 
-  <h2>Who can use it</h2>
-  <p>Only Augustus Media staff. Auto Stream has no public sign-up, and it posts only to accounts that Augustus Media owns.</p>
+  <div class="meta-strip">
+    <div class="meta-item">
+      <strong>Platform</strong>
+      <span>Windows Desktop Application</span>
+    </div>
+    <div class="meta-item">
+      <strong>Access Policy</strong>
+      <span>Augustus Media Staff Only (No Public Sign-Up)</span>
+    </div>
+    <div class="meta-item">
+      <strong>Owned Brands Supported</strong>
+      <span>Lovin Cairo, Smashi TV &amp; Internal Channels</span>
+    </div>
+  </div>
 
-  <div class="card">
-    <p><strong>Terms of Service:</strong> <a href="terms.html">Read the terms</a></p>
-    <p><strong>Privacy Policy:</strong> <a href="privacy.html">Read the policy</a></p>
-    <p><strong>Contact:</strong> <a href="mailto:amr.e@augustusmedia.com">amr.e@augustusmedia.com</a></p>
+  <div class="callout">
+    <p><strong>Need documentation or legal details?</strong></p>
+    <p>Read the <a href="guide.html">User Guide &amp; API Scope Reference</a>, visit <a href="support.html">Support &amp; FAQ</a>, or review our <a href="terms.html">Terms of Service</a> and <a href="privacy.html">Privacy Policy</a>. For inquiries, contact <a href="mailto:amr.e@augustusmedia.com">amr.e@augustusmedia.com</a>.</p>
   </div>
 </main>
-
 <footer>
-  © 2026 Augustus Media Holdings Ltd · Al Maryah Island, Abu Dhabi, United Arab Emirates
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="icon.png" alt="Auto Stream logo" width="32" height="32">
+      <div>
+        <strong>Auto Stream</strong>
+        <p>Internal desktop broadcast &amp; short-form video publishing studio of Augustus Media Holdings Ltd.</p>
+      </div>
+    </div>
+    <div class="footer-links">
+      <div>
+        <h4>Product</h4>
+        <a href="./">Overview</a>
+        <a href="features.html">Features &amp; Compliance</a>
+        <a href="guide.html">User Guide &amp; Scopes</a>
+      </div>
+      <div>
+        <h4>Legal &amp; Support</h4>
+        <a href="support.html">Support &amp; FAQ</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Augustus Media Holdings Ltd · Al Maryah Island, Abu Dhabi, United Arab Emirates</span>
+    <a href="mailto:amr.e@augustusmedia.com">amr.e@augustusmedia.com</a>
+  </div>
 </footer>
 </body>
 </html>
